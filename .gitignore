@@ -1,0 +1,15 @@
+# Secretos de entorno: nunca versionar.
+# Si el proyecto necesita variables, documentarlas en .env.example (solo marcadores).
+.env
+.env.*
+!.env.example
+
+# Sistema operativo / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporales
+*.tmp
+*.temp
