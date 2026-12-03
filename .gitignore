@@ -4,12 +4,22 @@
 .env.*
 !.env.example
 
+# Dependencias y artefactos de build
+node_modules/
+dist/
+
+# Logs y temporales
+*.log
+npm-debug.log*
+*.tmp
+*.temp
+
+# Caché de Python
+__pycache__/
+*.pyc
+
 # Sistema operativo / IDE
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# Temporales
-*.tmp
-*.temp

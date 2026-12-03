@@ -1,0 +1,4 @@
+# Nunca servir archivos ni carpetas ocultas: .env, .git, .gitignore, .htaccess
+# Requiere mod_rewrite (ya activo en XAMPP).
+RewriteEngine On
+RewriteRule ^\. - [R=404,L]
