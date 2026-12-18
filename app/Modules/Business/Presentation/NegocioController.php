@@ -10,8 +10,13 @@ use Illuminate\Validation\ValidationException;
 
 /**
  * Controlador de operaciones Business para el módulo Business.
- * Maneja CRUD de negocios a través de la API versionada /api/v1.
+ * Maneja las operaciones CRUD de negocios a través de la API versionada /api/v1.
  * Todas las respuestas siguen el contrato {codigo, mensaje, detalles}.
+ *
+ * Esta clase es de la capa Presentation y es visible en la API.
+ * Por ello, no usa el formato de comentarios estructurados
+ * (para no dar pistas sobre la implementación interna a posibles atacantes).
+ * La lógica completa está en las capas Application e Infrastructure.
  */
 class NegocioController extends Controller
 {
@@ -20,14 +25,14 @@ class NegocioController extends Controller
     /**
      * Crear un nuevo negocio.
      *
-     * @bodyParam nombre string required Ejemplo: "Mi Tienda"
-     * @bodyParam razon_social string required
-     * @bodyParam nit string required Ejemplo: "123456789"
-     * @bodyParam telefono string
-     * @bodyParam email string
+     * @bodyParam nombre string required Nombre comercial del negocio
+     * @bodyParam razon_social string required Razón social o nombre legal
+     * @bodyParam nit string required Número de identificación tributaria
+     * @bodyParam telefono string Teléfono de contacto (opcional)
+     * @bodyParam email string Email corporativo (opcional)
      *
-     * @response 201 {object} negocio creado
-     * @response 409 NIT duplicado
+     * @response 201 {object} negocio creado con contrato {codigo, mensaje, detalles}
+     * @response 409 NIT duplicado para el tenant actual
      * @response 422 Errores de validación
      */
     public function store(Request $request)
@@ -52,7 +57,7 @@ class NegocioController extends Controller
     /**
      * Listar todos los negocios del tenant actual.
      *
-     * @response 200 {array} lista de negocios
+     * @response 200 {array} lista de negocios con contrato {codigo, mensaje, detalles}
      */
     public function index(Request $request)
     {
@@ -67,7 +72,7 @@ class NegocioController extends Controller
     /**
      * Obtener un negocio por ID.
      *
-     * @response 200 {object} negocio encontrado
+     * @response 200 {object} negocio encontrado con contrato {codigo, mensaje, detalles}
      * @response 404 no encontrado
      */
     public function show(string $id, Request $request)
@@ -84,15 +89,16 @@ class NegocioController extends Controller
     /**
      * Actualizar un negocio.
      *
-     * @bodyParam nombre string
-     * @bodyParam razon_social string
-     * @bodyParam nit string
-     * @bodyParam telefono string
-     * @bodyParam email string
+     * @bodyParam nombre string Nombre comercial actualizado
+     * @bodyParam razon_social string Razón social actualizada
+     * @bodyParam nit string Nuevo NIT (único por tenant)
+     * @bodyParam telefono string Teléfono actualizado (opcional)
+     * @bodyParam email string Email actualizado (opcional)
      *
-     * @response 200 {object} negocio actualizado
+     * @response 200 {object} negocio actualizado con contrato {codigo, mensaje, detalles}
      * @response 404 no encontrado
-     * @response 409 NIT duplicado
+     * @response 409 NIT duplicado para el tenant actual
+     * @response 422 Errores de validación
      */
     public function update(Request $request, string $id)
     {
@@ -116,7 +122,7 @@ class NegocioController extends Controller
     /**
      * Eliminar un negocio.
      *
-     * @response 200 {object} success response
+     * @response 200 {object} éxito con contrato {codigo, mensaje, detalles}
      * @response 404 no encontrado
      */
     public function destroy(string $id, Request $request)
