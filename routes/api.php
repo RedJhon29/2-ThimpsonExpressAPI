@@ -1,0 +1,44 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Modules\Identity\Presentation\AuthController;
+use App\Modules\Business\Presentation\NegocioController;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes Versión 1
+|--------------------------------------------------------------------------
+|
+| Aquí se registran todas las rutas de la API versionadas bajo /api/v1.
+| Cada recurso debe tener controlador, validador y contrato de respuesta
+| {codigo, mensaje, detalles}.
+|
+*/
+
+Route::middleware('auth:sanctum')
+    ->prefix('v1')
+    ->group(function () {
+        // Auth routes
+        Route::post('auth/login', [AuthController::class, 'login']);
+        Route::post('auth/logout', [AuthController::class, 'logout']);
+        Route::get('auth/me', [AuthController::class, 'me']);
+
+        // Business routes
+        Route::post('negocios', [NegocioController::class, 'store']);
+        Route::get('negocios', [NegocioController::class, 'index']);
+        Route::get('negocios/{negocio}', [NegocioController::class, 'show']);
+        Route::put('negocios/{negocio}', [NegocioController::class, 'update']);
+        Route::delete('negocios/{negocio}', [NegocioController::class, 'destroy']);
+    });
+
+/*
+|--------------------------------------------------------------------------
+| Public routes (no authentication required)
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['throttle:60,1'])
+    ->prefix('v1')
+    ->group(function () {
+        // Public endpoints
+    });
