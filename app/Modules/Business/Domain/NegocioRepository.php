@@ -14,6 +14,7 @@ FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUE
 ==================================================*/
 
 namespace App\Modules\Business\Domain;
+
 /**
  * ENCABEZADERO: NegocioRepository - Interfaz del repositorio del dominio
  * DETALLES: Define el contrato para obtener y almacenar negocios.

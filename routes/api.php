@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Modules\Identity\Presentation\AuthController;
 use App\Modules\Business\Presentation\NegocioController;
+use App\Modules\Identity\Presentation\AuthController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------

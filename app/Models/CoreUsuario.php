@@ -15,6 +15,7 @@ FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUE
 ==================================================*/
 
 namespace App\Models;
+
 use App\Modules\Identity\Domain\Usuario;
 use Illuminate\Database\Eloquent\Model;
 

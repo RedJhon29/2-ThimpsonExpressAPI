@@ -2,6 +2,9 @@
 
 namespace App\Modules\Identity\Presentation;
 
+use App\Modules\Identity\Application\AuthLoginDTO;
+use App\Modules\Identity\Application\AuthUseCase;
+
 /**
  * Controlador de autenticación para el módulo Identity.
  * Maneja login, logout y obtención de usuario actual usando Sanctum.
@@ -14,7 +17,7 @@ namespace App\Modules\Identity\Presentation;
  */
 class AuthController extends Controller
 {
-    public function __construct(private \App\Modules\Identity\Application\AuthUseCase $authUseCase) {}
+    public function __construct(private AuthUseCase $authUseCase) {}
 
     /**
      * Iniciar sesión y obtener token Sanctum.
@@ -28,7 +31,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         try {
-            $dto = \App\Modules\Identity\Application\AuthLoginDTO::fromRequest($request->only('email', 'password'));
+            $dto = AuthLoginDTO::fromRequest($request->only('email', 'password'));
         } catch (\Exception $e) {
             return $this->validationError($e->getMessage(), 422);
         }

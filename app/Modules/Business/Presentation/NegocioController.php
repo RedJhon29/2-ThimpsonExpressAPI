@@ -2,8 +2,8 @@
 
 namespace App\Modules\Business\Presentation;
 
-use App\Modules\Business\Application\NegocioUseCase;
 use App\Modules\Business\Application\NegocioDTO;
+use App\Modules\Business\Application\NegocioUseCase;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Validation\ValidationException;
@@ -65,7 +65,7 @@ class NegocioController extends Controller
 
         return $this->apiSuccess([
             'data' => array_map(fn ($n) => $n->toArray(), $negocios),
-            'meta' => ['total' => count($negocios)]
+            'meta' => ['total' => count($negocios)],
         ]);
     }
 

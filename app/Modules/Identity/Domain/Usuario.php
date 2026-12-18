@@ -8,7 +8,7 @@ ARCHIVO: app/Modules/Identity/Domain/Usuario.php
 /*=====================DETALLES=====================
 QUÉ HACE: Representa la entidad core.usuarios (aunque la tabla real es core.usuarios, no app.users) con sus atributos esenciales y validaciones de negocio. Es la entidad raíz de la identidad del sistema Thimpson Express.
 CONTRACTO: Es la entidad de identidad por excelencia; todas las operaciones de autenticación y autorización giran en torno a esta entidad. Nunca debe ser instanciada directamente desde capas externas a Domain; su uso está restringido a Application layer mediante el repositorio y a Infrastructure mediante el modelo Eloquent CoreUsuario.
-VINCULADO A: 
+VINCULADO A:
   - app/Modules/Identity/Application/AuthUseCase.php (uso principal: autenticación login/logout)
   - app/Modules/Identity/Infrastructure/UsuarioEloquentRepository.php (persistencia y recuperación)
   - app/Models/CoreUsuario.php (mapeo Eloquent a base de datos core.usuarios)
@@ -20,6 +20,7 @@ FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUE
 ==================================================*/
 
 namespace App\Modules\Identity\Domain;
+
 /**
  * ENCABEZADERO: Usuario - Entidad del dominio del módulo Identity
  * DETALLES: Representa la entidad core.usuarios con sus atributos esenciales y validaciones de negocio.
@@ -47,7 +48,7 @@ final class Usuario
      * Factory method to create a Usuario from array data.
      * Usado por: app/Modules/Identity/Application/AuthUseCase.php y app/Modules/Identity/Infrastructure/UsuarioEloquentRepository.php
      *
-     * @param array $data Array asociativo con keys: id, nombre, email, telefono, rol, tenant_id, created_at, updated_at
+     * @param  array  $data  Array asociativo con keys: id, nombre, email, telefono, rol, tenant_id, created_at, updated_at
      * @return self Nueva instancia de Usuario
      */
     public static function fromArray(array $data): self
@@ -59,8 +60,8 @@ final class Usuario
             telefono: $data['telefono'] ?? '',
             rol: $data['rol'] ?? 'usuario',
             tenant_id: $data['tenant_id'] ?? null,
-            created_at: $data['created_at'] ?? new \DateTimeImmutable(),
-            updated_at: $data['updated_at'] ?? new \DateTimeImmutable(),
+            created_at: $data['created_at'] ?? new \DateTimeImmutable,
+            updated_at: $data['updated_at'] ?? new \DateTimeImmutable,
         );
     }
 

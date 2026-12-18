@@ -9,7 +9,7 @@ ARCHIVO: app/Modules/Business/Domain/Negocio.php
 QUÉ HACE: Representa la entidad de negocio con sus atributos esenciales y validaciones de negocio.
 Es el núcleo del módulo de negocios de Thimpson Express; cada negocio pertenece a un tenant (inquilino) y opera dentro de las políticas de multi-tenancy.
 CONTRACTO: Es la entidad de negocio por excelencia; todas las operaciones CRUD y reportes giran en torno a esta entidad.
-VINCULADO A: 
+VINCULADO A:
   - app/Modules/Business/Application/NegocioUseCase.php (uso principal: orquestación CRUD)
   - app/Modules/Business/Infrastructure/NegocioEloquentRepository.php (persistencia y recuperación)
   - app/Modules/Business/Domain/NegocioRepository.php (contrato de repositorio, inyección de dependencia)
@@ -28,6 +28,7 @@ FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUE
 ==================================================*/
 
 namespace App\Modules\Business\Domain;
+
 /**
  * ENCABEZADERO: Negocio - Entidad del dominio del módulo Business
  * DETALLES: Representa la entidad de negocio con sus atributos esenciales y validaciones de negocio.
@@ -36,7 +37,7 @@ namespace App\Modules\Business\Domain;
  * Relación con identidad: Cada negocio está asociado a un usuario/tenant a través de tenant_id FK a core.inquilinos.
  * AUTOR: Ingeniería de Plataforma
  * FECHA: 2026-12-18
- * 
+ *
  * Atributos principales:
  * - id: UUID único identificador del negocio
  * - nombre: Nombre comercial del negocio (ej. "Mi Tienda")
@@ -46,12 +47,12 @@ namespace App\Modules\Business\Domain;
  * - email: Email de contacto corporativo
  * - tenant_id: FK a core.inquilinos, define qué empresa/usuario posee este negocio
  * - created_at/updated_at: Timestamps auditables
- * 
+ *
  * Restricciones de negocio:
  * - El campo NIT debe ser único por tenant (no puede ser el mismo NIT en dos negocios diferentes)
  * - tenant_id es obligatorio para multi-tenancy (no es nullable en nuevo negocio)
  * - La combinación (nombre, tenant_id) debe ser única por negocio
- * 
+ *
  * Relaciones cruzadas:
  * - Pertenece a un tenant (via core.inquilinos)
  * - Puede tener muchos pedidos/órdenes (módulo Orders, etapa futura E02-E04)
@@ -76,9 +77,9 @@ final class Negocio
      * Factory method to create a Negocio from array data.
      * Usado por: app/Modules/Business/Application/NegocioUseCase::crear() y NegocioEloquentRepository::save()
      *
-     * @param array $data Array asociativo con keys: id, nombre, razon_social, nit, telefono, email, tenant_id, created_at, updated_at
+     * @param  array  $data  Array asociativo con keys: id, nombre, razon_social, nit, telefono, email, tenant_id, created_at, updated_at
      * @return self Nueva instancia de Negocio
-     * 
+     *
      * Nota: El ID se genera típicamente con uniqid('neg_', true) en el use case,
      * pero este factory permite reconstruir desde datos de persistencia.
      */
@@ -92,8 +93,8 @@ final class Negocio
             telefono: $data['telefono'] ?? '',
             email: $data['email'] ?? '',
             tenant_id: $data['tenant_id'] ?? null,
-            created_at: $data['created_at'] ?? new \DateTimeImmutable(),
-            updated_at: $data['updated_at'] ?? new \DateTimeImmutable(),
+            created_at: $data['created_at'] ?? new \DateTimeImmutable,
+            updated_at: $data['updated_at'] ?? new \DateTimeImmutable,
         );
     }
 

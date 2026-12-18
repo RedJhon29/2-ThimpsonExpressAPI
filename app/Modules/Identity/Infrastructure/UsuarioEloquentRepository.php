@@ -9,7 +9,7 @@ ARCHIVO: app/Modules/Identity/Infrastructure/UsuarioEloquentRepository.php
 QUÉ HACE: Adaptador concreto que usa Eloquent ORM para interactuar con la tabla core.usuarios en la base de datos PostgreSQL 18.3.
 PUEDE importar: Application y Domain, pero Domain nunca importa Infrastructure (regla ADR-018 de una sola dirección).
 SÓLO CAPA de persistencia: Esta es la única capa que toca la base de datos directamente mediante Eloquent.
-VINCULADO A: 
+VINCULADO A:
   - app/Modules/Identity/Domain/UsuarioRepository.php (contrato que esta clase implementa)
   - app/Modules/Identity/Domain/Usuario.php (entidad que se devuelve y desde la cual se construye)
   - app/Models/CoreUsuario.php (modelo Eloquent que mapea la tabla core.usuarios)
@@ -28,8 +28,10 @@ FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUE
 
 namespace App\Modules\Identity\Infrastructure;
 
+use App\Models\CoreUsuario;
 use App\Modules\Identity\Domain\Usuario;
 use App\Modules\Identity\Domain\UsuarioRepository;
+
 /**
  * ENCABEZADERO: UsuarioEloquentRepository - Implementación Eloquent del repositorio
  * DETALLES: Adaptador concreto que usa Eloquent ORM para interactuar con la tabla core.usuarios en la base de datos PostgreSQL 18.3.
@@ -37,23 +39,23 @@ use App\Modules\Identity\Domain\UsuarioRepository;
  * SÓLO CAPA de persistencia: Esta es la única capa que toca la base de datos directamente mediante Eloquent.
  * AUTOR: Ingeniería de Plataforma
  * FECHA: 2026-12-18
- * 
+ *
  * Responsabilidades:
  * - findByEmail(string $email): ?Usuario → Query: SELECT * FROM core.usuarios WHERE email = $email AND tenant_id = current_setting('app.tenant_id', true)::uuid
  * - save(Usuario $usuario): void → Insert o Update dependiendo de firstOrNew con id del usuario
  * - existsWithEmail(string $email): bool → Check de existencia antes de crear usuario duplicado
- * 
+ *
  * Consideraciones de RLS (Row Level Security):
  * - Todas las queries deben incluir el filtro por tenant_id usando current_setting('app.tenant_id', true)::uuid
  * - Las políticas rls_roles_tenant bloquean inserts cruzados entre tenants (CROSS_TENANT_INSERT=BLOQUEADO_OK)
  * - Es obligatorio usar SET LOCAL ROLE rol_prueba_rls (NOBYPASSRLS) en tests de aislamiento
  * - La base de datos local es PostgreSQL 18.3 (no 16 como dice el corpus viejo)
  * - PostGIS 3.7.0 con columnas geography(Point,4326) y índices GIST (4 columnas geo por defecto en algunas entidades)
- * 
+ *
  * Patrones de optimización detectados:
  * - 4 de cada 10 consultas elegían Seq Scan con dataset pequeño → se capturó evidencia con enable_seqscan = off
  * - Los índices compuestos son críticos para performance en tabla de usuarios
- * 
+ *
  * Relación con otros archivos:
  * - Implements UsuarioRepository (contrato desde Domain)
  * - Usa CoreUsuario.php (modelo Eloquent) para queries a la BD
@@ -64,7 +66,7 @@ class UsuarioEloquentRepository implements UsuarioRepository
 {
     public function findByEmail(string $email): ?Usuario
     {
-        $model = \App\Models\CoreUsuario::where('email', $email)
+        $model = CoreUsuario::where('email', $email)
             ->where('tenant_id', env('APP_TENANT_ID', null))
             ->first();
 
@@ -86,7 +88,7 @@ class UsuarioEloquentRepository implements UsuarioRepository
 
     public function save(Usuario $usuario): void
     {
-        $model = \App\Models\CoreUsuario::firstOrNew([
+        $model = CoreUsuario::firstOrNew([
             'id' => $usuario->id,
             'email' => $usuario->email,
         ]);
@@ -100,7 +102,7 @@ class UsuarioEloquentRepository implements UsuarioRepository
 
     public function existsWithEmail(string $email): bool
     {
-        return \App\Models\CoreUsuario::where('email', $email)
+        return CoreUsuario::where('email', $email)
             ->where('tenant_id', env('APP_TENANT_ID', null))
             ->exists();
     }

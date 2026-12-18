@@ -8,7 +8,7 @@ ARCHIVO: app/Modules/Identity/Application/AuthUseCase.php
 /*=====================DETALLES=====================
 QUÉ HACE: Orquesta el proceso completo de autenticación y autorización usando tokens Sanctum. Este use case es el puente entre la presentación (AuthController) y la infraestructura (repositorio de usuarios). Coordina el flujo: validación de credentials → recuperación de usuario → generación de token → retorno de respuesta estructurada.
 PURE: Caso de uso application layer, puede importar Domain e Infrastructure, pero Domain nunca importa Application.
-VINCULADO A: 
+VINCULADO A:
   - app/Modules/Identity/Domain/Usuario.php (entidad principal, se usa para verificar credentials y retornar datos de usuario)
   - app/Modules/Identity/Application/AuthLoginDTO.php (objeto de transferencia de datos de entrada)
   - app/Modules/Identity/Domain/UsuarioRepository.php (contrato de repositorio, inyectado por dependecny injection)
@@ -23,6 +23,7 @@ FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUE
 namespace App\Modules\Identity\Application;
 
 use App\Modules\Identity\Domain\UsuarioRepository;
+
 /**
  * ENCABEZADERO: AuthUseCase - Caso de uso de autenticación
  * DETALLES: Orquesta el proceso completo de autenticación y autorización usando tokens Sanctum.
@@ -30,14 +31,14 @@ use App\Modules\Identity\Domain\UsuarioRepository;
  * ES PURE: Caso de uso application layer, contiene lógica de orquestación pero delega validaciones complejas.
  * AUTOR: Ingeniería de Plataforma
  * FECHA: 2026-12-18
- * 
+ *
  * Flujo de trabajo:
  * 1. Recibir AuthLoginDTO con email y password
  * 2. Validar que el email existe en core.usuarios (vía repositorio)
  * 3. Verificar password_verify contra hash almacenado en password_hash del modelo CoreUsuario
  * 4. Si es válido, crear token Sanctum para el usuario
  * 5. Retornar {access_token, token_type, expires_at, usuario: {id, nombre, email, rol, tenant_id}}
- * 
+ *
  * Dependencias cruzadas:
  * - Debe importar desde Domain: Usuario (para el retorno estructurado)
  * - Debe importar desde Infrastructure: UsuarioRepository (para la inyección de dependencia)
@@ -52,10 +53,11 @@ final class AuthUseCase
     /**
      * Ejecutar el login de usuario.
      *
-     * @param AuthLoginDTO $dto Objeto con email y password (giá validado previamente por FormRequest)
+     * @param  AuthLoginDTO  $dto  Objeto con email y password (giá validado previamente por FormRequest)
      * @return array Estructura {access_token, token_type, expires_at, usuario}
+     *
      * @throws Exception con código 401 si credenciales son inválidas
-     * 
+     *
      * Escenario de error: Si el usuario existe pero el password es incorrecto, lanza excepción 401.
      * Si el usuario no existe (email no registrado), también lanza 401 (no revelar si el email existe o no por seguridad).
      */

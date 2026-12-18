@@ -8,7 +8,7 @@ ARCHIVO: app/Modules/Business/Application/NegocioUseCase.php
 /*=====================DETALLES=====================
 QUÉ HACE: Orquesta el CRUD completo de negocios usando el repositorio. Este use case es el puente entre la presentación (NegocioController) y la infraestructura (repositorio).
 PURE: Caso de uso application layer, puede importar Domain e Infrastructure, pero Domain nunca importa Application.
-VINCULADO A: 
+VINCULADO A:
   - app/Modules/Business/Domain/Negocio.php (entidad principal en la que operan todos los métodos)
   - app/Modules/Business/Domain/NegocioRepository.php (contrato inyectado por dependecny injection)
   - app/Modules/Business/Infrastructure/NegocioEloquentRepository.php (implementación concreta inyectada)
@@ -27,49 +27,50 @@ namespace App\Modules\Business\Application;
 
 use App\Modules\Business\Domain\Negocio;
 use App\Modules\Business\Domain\NegocioRepository;
+
 /**
  * ENCABEZADERO: NegocioUseCase - Caso de uso para operaciones Business
  * DETALLES: Orquesta el CRUD completo de negocios usando el repositorio.
  * PURE: Caso de uso application layer, contiene lógica de orquestación y validación.
  * AUTOR: Ingeniería de Plataforma
  * FECHA: 2026-12-18
- * 
+ *
  * Flujo de trabajo y métodos:
- * 
+ *
  * 1. crear(NegocioDTO $dto): Negocio
  *    - Recibe datos validadidos a través del DTO
  * - Verifica que el NIT no esté duplicado para el tenant actual (via repository->existsWithNit())
  * - Genera un ID único con uniqid('neg_', true)
  * - Persiste el negocio a través del repositorio
  * - Retorna la entidad Negocio con los datos completos
- * 
+ *
  * 2. actualizar(string $id, NegocioDTO $dto): Negocio
  *    - Busca el negocio por ID (retorna null si no existe)
  * - Verifica que el nuevo NIT no colisione con otro negocio del mismo tenant
  * - Actualiza los datos a través del repositorio manteniendo el tenant_id original
  * - Retorna la entidad actualizada
- * 
+ *
  * 3. obtener(string $id): ?Negocio
  *    - Busca el negocio por ID
  *    - Retorna null si no existe (no lanza excepción, para mantener contrato limpio)
- * 
+ *
  * 4. listarPorTenant(string $tenant_id): collection
  *    - Filtra todos los negocios por tenant_id (obligatorio para multi-tenancy)
  * - Retorna colección de entidades Negocio
  * - Usado por NegocioController@index para listar solo los del tenant actual
- * 
+ *
  * Dependencias cruzadas:
  * - Importa desde Domain: Negocio (entidad de retorno), NegocioRepository (inyectado)
  * - Importa desde Infrastructure: NegocioEloquentRepository (implementación inyectada)
  * - Importa desde Application: NegocioDTO (objetos de transferencia)
  * - Nunca importar HTTP request directamente; todo viene ya DTO-ificado
  * - El tenant_id se obtiene del contexto middleware actual (app().tenant_id), nunca como parámetro suelto
- * 
+ *
  * Patrones importantes:
  * - El tenant_id es un filtro obligatorio en TODAS las queries (no es opcional)
  * - El NIT debe ser único por tenant (validación de negocio antes de persistir)
  * - Las operaciones de update deben preservar el tenant_id original (no permitir cambiar de tenant)
- * 
+ *
  * Escenarios de error y códigos:
  * - Negocio no encontrado: excepción 404 con mensaje "Negocio no encontrado"
  * - NIT duplicado: excepción 409 con mensaje "Ya existe un negocio con ese NIT"
@@ -84,16 +85,17 @@ final class NegocioUseCase
     /**
      * Crear un nuevo negocio.
      *
-     * @param NegocioDTO $dto Datos validados del negocio a crear
+     * @param  NegocioDTO  $dto  Datos validados del negocio a crear
      * @return Negocio EntidadNegocio recién creada
+     *
      * @throws Exception con código 409 si el NIT ya existe para el tenant actual
-     * 
+     *
      * Flujo:
      * 1. Validar que NIT no exista ya para tenant actual (repository->existsWithNit())
- * 2. Generar ID único: uniqid('neg_', true)
- * 3. Persistir: repository->save(Negocio::fromArray con ID generado + datos + tenant_id actual)
- * 4. Retornar entidad completa
- */
+     * 2. Generar ID único: uniqid('neg_', true)
+     * 3. Persistir: repository->save(Negocio::fromArray con ID generado + datos + tenant_id actual)
+     * 4. Retornar entidad completa
+     */
     public function crear(NegocioDTO $dto): Negocio
     {
         // Verificar que el NIT no esté duplicado para el tenant actual
@@ -119,17 +121,18 @@ final class NegocioUseCase
     /**
      * Actualizar un negocio existente.
      *
-     * @param string $id ID del negocio a actualizar
-     * @param NegocioDTO $dto Datos actualizados
+     * @param  string  $id  ID del negocio a actualizar
+     * @param  NegocioDTO  $dto  Datos actualizados
      * @return Negocio Entidad actualizada
+     *
      * @throws Exception 404 si no encuentra el negocio, 409 si NIT duplicado
-     * 
+     *
      * Flujo:
      * 1. Buscar negocio por ID (si no existe, excepción 404)
- * 2. Verificar que nuevo NIT no colisione con otros negocios del MISMO tenant (excluir el actual)
- * 3. Actualizar: repository->save con datos nuevos pero tenant_id preserved
- * 4. Retornar entidad actualizada
- */
+     * 2. Verificar que nuevo NIT no colisione con otros negocios del MISMO tenant (excluir el actual)
+     * 3. Actualizar: repository->save con datos nuevos pero tenant_id preserved
+     * 4. Retornar entidad actualizada
+     */
     public function actualizar(string $id, NegocioDTO $dto): Negocio
     {
         $negocio = $this->repository->obtener($id);
@@ -161,12 +164,12 @@ final class NegocioUseCase
     /**
      * Obtener un negocio por ID.
      *
-     * @param string $id ID del negocio
+     * @param  string  $id  ID del negocio
      * @return ?Negocio Entidad si existe, null si no
-     * 
+     *
      * Nota: Este método usa el repositorio internamente. El controller decidirá
      * si lanzar 404 o respuesta basándose en el null return.
- */
+     */
     public function obtener(string $id): ?Negocio
     {
         return $this->repository->obtener($id);
@@ -175,14 +178,14 @@ final class NegocioUseCase
     /**
      * Listar negocios por tenant.
      *
-     * @param string $tenant_id ID del tenant (viene del contexto middleware, no del parámetro API)
+     * @param  string  $tenant_id  ID del tenant (viene del contexto middleware, no del parámetro API)
      * @return array Arreglo de entidades Negocio convertidas a array
-     * 
+     *
      * Flujo:
      * 1. repository->listarPorTenant(tenant_id) → retorna colección de modelos Eloquent
- * 2. array_map sobre cada entidad → convertir a array via toArray()
- * 3. Retornar con meta de total
- */
+     * 2. array_map sobre cada entidad → convertir a array via toArray()
+     * 3. Retornar con meta de total
+     */
     public function listarPorTenant(): array
     {
         $coleccion = $this->repository->listarPorTenant(app('tenant_id'));
