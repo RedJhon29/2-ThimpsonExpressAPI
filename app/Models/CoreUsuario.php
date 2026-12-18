@@ -1,5 +1,5 @@
 /*====================ENCABEZADO====================
-CLASE: CoreUsuario — modelo Eloquent para tabla core.usuarios
+CLASE: CoreUsuario - modelo Eloquent para tabla core.usuarios
 ARCHIVO: app/Models/CoreUsuario.php
 ==================================================*/
 
@@ -15,6 +15,8 @@ FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUE
 /*================CUERPO DEL CÓDIGO=================*/
 <?php
 
+use App\Modules\Identity\Domain\Usuario;
+
 /**
  * ENCABEZADERO: CoreUsuario - modelo Eloquent para la tabla core.usuarios
  * DETALLES: Mapea al tabla `core.usuarios` existente en la base de datos E01.
@@ -26,7 +28,7 @@ FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUE
  *                core.usuarios (tabla existente en BD E01)
  * AUTOR: Ingeniería de Plataforma
  * FECHA: 2026-12-18
- * @property-read \App\Modules\Identity\Domain\Usuario $usuarioRelacionado
+ * @property-read Usuario $usuarioRelacionado
  */
 class CoreUsuario extends \Illuminate\Database\Eloquent\Model
 {
@@ -64,9 +66,9 @@ class CoreUsuario extends \Illuminate\Database\Eloquent\Model
 
     /// Relación con el modelo de dominio (evita que Domain importe Infrastructure)
     /// Esta propiedad se usa desde el Application layer mediante el repositorio
-    public function toDomain(): \App\Modules\Identity\Domain\Usuario
+    public function toDomain(): Usuario
     {
-        return \App\Modules\Identity\Domain\Usuario::fromArray([
+        return Usuario::fromArray([
             'id' => $this->id,
             'nombre' => $this->nombre,
             'email' => $this->email,
