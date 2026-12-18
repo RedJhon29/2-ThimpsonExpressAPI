@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: UsuarioEloquentRepository — Implementación Eloquent del repositorio del módulo Identity
 ARCHIVO: app/Modules/Identity/Infrastructure/UsuarioEloquentRepository.php
@@ -24,9 +26,10 @@ TODAS las migraciones nuevas deben tener down() implementado. Impacto en perform
 FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUEL LÓPEZ MOLINA.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
+namespace App\Modules\Identity\Infrastructure;
 
+use App\Modules\Identity\Domain\Usuario;
+use App\Modules\Identity\Domain\UsuarioRepository;
 /**
  * ENCABEZADERO: UsuarioEloquentRepository - Implementación Eloquent del repositorio
  * DETALLES: Adaptador concreto que usa Eloquent ORM para interactuar con la tabla core.usuarios en la base de datos PostgreSQL 18.3.

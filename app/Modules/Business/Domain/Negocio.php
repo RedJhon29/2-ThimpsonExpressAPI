@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: Negocio — Entidad del dominio del módulo Business
 ARCHIVO: app/Modules/Business/Domain/Negocio.php
@@ -25,9 +27,7 @@ SI SE ALTERA: Cambiar la estructura de la entidad negocio afecta:
 FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUEL LÓPEZ MOLINA.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
-
+namespace App\Modules\Business\Domain;
 /**
  * ENCABEZADERO: Negocio - Entidad del dominio del módulo Business
  * DETALLES: Representa la entidad de negocio con sus atributos esenciales y validaciones de negocio.

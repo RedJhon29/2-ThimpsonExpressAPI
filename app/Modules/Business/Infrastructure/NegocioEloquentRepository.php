@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: NegocioEloquentRepository — Implementación Eloquent del repositorio del módulo Business
 ARCHIVO: app/Modules/Business/Infrastructure/NegocioEloquentRepository.php
@@ -26,9 +28,10 @@ TODAS las migraciones nuevas deben tener down() implementado. Impacto en perform
 FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUEL LÓPEZ MOLINA.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
+namespace App\Modules\Business\Infrastructure;
 
+use App\Modules\Business\Domain\Negocio;
+use App\Modules\Business\Domain\NegocioRepository;
 /**
  * ENCABEZADERO: NegocioEloquentRepository — Implementación Eloquent del repositorio
  * DETALLES: Adaptador concreto que usa Eloquent ORM para interactuar con la tabla core.negocios en la base de datos PostgreSQL 18.3.

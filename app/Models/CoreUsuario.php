@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: CoreUsuario - modelo Eloquent para tabla core.usuarios
 ARCHIVO: app/Models/CoreUsuario.php
@@ -12,10 +14,9 @@ SI SE ALTERA: cambia el modelo de BD; afecta todo el CRUD de usuarios
 FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUEL LÓPEZ MOLINA.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
-
+namespace App\Models;
 use App\Modules\Identity\Domain\Usuario;
+use Illuminate\Database\Eloquent\Model;
 
 /**
  * ENCABEZADERO: CoreUsuario - modelo Eloquent para la tabla core.usuarios
@@ -28,13 +29,17 @@ use App\Modules\Identity\Domain\Usuario;
  *                core.usuarios (tabla existente en BD E01)
  * AUTOR: Ingeniería de Plataforma
  * FECHA: 2026-12-18
- * @property-read \App\Modules\Identity\Domain\Usuario $usuarioRelacionado
+ *
+ * @property-read Usuario $usuarioRelacionado
  */
-class CoreUsuario extends \Illuminate\Database\Eloquent\Model
+class CoreUsuario extends Model
 {
     protected $table = 'core.usuarios';
+
     protected $primaryKey = 'id';
+
     public $timestamps = true;
+
     protected $keyType = 'string';
 
     protected $fillable = [
@@ -64,8 +69,8 @@ class CoreUsuario extends \Illuminate\Database\Eloquent\Model
         $this->password_hash = password_hash($value, PASSWORD_BCRYPT);
     }
 
-    /// Relación con el modelo de dominio (evita que Domain importe Infrastructure)
-    /// Esta propiedad se usa desde el Application layer mediante el repositorio
+    // / Relación con el modelo de dominio (evita que Domain importe Infrastructure)
+    // / Esta propiedad se usa desde el Application layer mediante el repositorio
     public function toDomain(): Usuario
     {
         return Usuario::fromArray([

@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: AuthLoginDTO — DTO para solicitud de login del módulo Identity
 ARCHIVO: app/Modules/Identity/Application/AuthLoginDTO.php
@@ -15,9 +17,7 @@ SI SE ALTERA: Cambiar la estructura de este DTO requiere actualizar tanto el For
 FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUEL LÓPEZ MOLINA.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
-
+namespace App\Modules\Identity\Application;
 /**
  * ENCABEZADERO: AuthLoginDTO - DTO para solicitud de login
  * DETALLES: Objeto de transferencia de datos que encapsula email y password para la operación de login.

@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: AuthUseCase — Caso de uso de autenticación del módulo Identity
 ARCHIVO: app/Modules/Identity/Application/AuthUseCase.php
@@ -18,9 +20,9 @@ SI SE ALTERA: Cambia todo el flujo de autenticación de la API /api/v1/auth/*; a
 FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUEL LÓPEZ MOLINA.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
+namespace App\Modules\Identity\Application;
 
+use App\Modules\Identity\Domain\UsuarioRepository;
 /**
  * ENCABEZADERO: AuthUseCase - Caso de uso de autenticación
  * DETALLES: Orquesta el proceso completo de autenticación y autorización usando tokens Sanctum.

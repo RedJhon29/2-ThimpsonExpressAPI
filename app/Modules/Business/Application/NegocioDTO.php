@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: NegocioDTO — DTO para operaciones Business del módulo Business
 ARCHIVO: app/Modules/Business/Application/NegocioDTO.php
@@ -21,9 +23,7 @@ Rompería el contrato de las rutas POST/PUT /api/v1/negocios si se cambian names
 FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUEL LÓPEZ MOLINA.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
-
+namespace App\Modules\Business\Application;
 /**
  * ENCABEZADERO: NegocioDTO - DTO para operaciones Business
  * DETALLES: Objeto de transferencia de datos que encapsula los datos necesarios para crear o actualizar un negocio.

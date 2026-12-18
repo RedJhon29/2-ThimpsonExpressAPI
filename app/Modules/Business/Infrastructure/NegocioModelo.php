@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: NegocioModelo — modelo Eloquent para tabla core.negocios
 ARCHIVO: app/Modules/Business/Infrastructure/NegocioModelo.php
@@ -17,9 +19,7 @@ SI SE ALTERA: Cambiar este modelo afecta toda la persistencia de negocios.
 TODAS las migraciones nuevas deben tener down() implementado. Si se añade un nuevo campo o índice, down() debe reflejar el reverse correspondiente.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
-
+namespace App\Modules\Business\Infrastructure;
 /**
  * ENCABEZADERO: NegocioModelo — modelo Eloquent para tabla core.negocios
  * DETALLES: Mapea al tabla `core.negocios` en la base de datos.

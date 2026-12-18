@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: NegocioUseCase — Caso de uso para operaciones Business del módulo Business
 ARCHIVO: app/Modules/Business/Application/NegocioUseCase.php
@@ -21,9 +23,10 @@ TODAS las migraciones nuevas deben tener down() implementado. Impacto en RLS: el
 FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUEL LÓPEZ MOLINA.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
+namespace App\Modules\Business\Application;
 
+use App\Modules\Business\Domain\Negocio;
+use App\Modules\Business\Domain\NegocioRepository;
 /**
  * ENCABEZADERO: NegocioUseCase - Caso de uso para operaciones Business
  * DETALLES: Orquesta el CRUD completo de negocios usando el repositorio.

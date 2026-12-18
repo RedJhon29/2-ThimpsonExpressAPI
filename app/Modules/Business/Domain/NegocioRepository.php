@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: NegocioRepository — Interfaz del repositorio del dominio
 ARCHIVO: app/Modules/Business/Domain/NegocioRepository.php
@@ -11,9 +13,7 @@ SI SE ALTERA: cambia el contrato del repositorio; afecta todos los implementador
 FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUEL LÓPEZ MOLINA.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
-
+namespace App\Modules\Business\Domain;
 /**
  * ENCABEZADERO: NegocioRepository - Interfaz del repositorio del dominio
  * DETALLES: Define el contrato para obtener y almacenar negocios.

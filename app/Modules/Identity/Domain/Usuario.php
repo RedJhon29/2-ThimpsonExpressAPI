@@ -1,3 +1,5 @@
+<?php
+
 /*====================ENCABEZADO====================
 CLASE: Usuario — Entidad del dominio del módulo Identity
 ARCHIVO: app/Modules/Identity/Domain/Usuario.php
@@ -17,9 +19,7 @@ SI SE ALTERA: Cambia la estructura de la entidad usuario; afecta TODAS las opera
 FECHA: 2026-12-18 | LUGAR: Ocotal, Nueva Segovia | ESCRITO POR: ING. DENIS MANUEL LÓPEZ MOLINA.
 ==================================================*/
 
-/*================CUERPO DEL CÓDIGO=================*/
-<?php
-
+namespace App\Modules\Identity\Domain;
 /**
  * ENCABEZADERO: Usuario - Entidad del dominio del módulo Identity
  * DETALLES: Representa la entidad core.usuarios con sus atributos esenciales y validaciones de negocio.
