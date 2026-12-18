@@ -28,7 +28,7 @@ use App\Modules\Identity\Domain\Usuario;
  *                core.usuarios (tabla existente en BD E01)
  * AUTOR: Ingeniería de Plataforma
  * FECHA: 2026-12-18
- * @property-read Usuario $usuarioRelacionado
+ * @property-read \App\Modules\Identity\Domain\Usuario $usuarioRelacionado
  */
 class CoreUsuario extends \Illuminate\Database\Eloquent\Model
 {
