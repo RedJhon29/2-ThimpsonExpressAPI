@@ -18,8 +18,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')
     ->prefix('v1')
     ->group(function () {
-        // Auth routes
-        Route::post('auth/login', [AuthController::class, 'login']);
+        // Auth routes (protegidas - requieren token)
         Route::post('auth/logout', [AuthController::class, 'logout']);
         Route::get('auth/me', [AuthController::class, 'me']);
 
@@ -40,5 +39,6 @@ Route::middleware('auth:sanctum')
 Route::middleware(['throttle:60,1'])
     ->prefix('v1')
     ->group(function () {
-        // Public endpoints
+        // Public endpoints (sin auth - login, registro, etc.)
+        Route::post('auth/login', [AuthController::class, 'login']);
     });
