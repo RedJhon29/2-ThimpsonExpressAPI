@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
-use Tests\TestCase;
 use App\Modules\Business\Domain\Negocio;
 use Ramsey\Uuid\Uuid;
+use Tests\TestCase;
 
 class BusinessFeatureTest extends TestCase
 {
@@ -47,7 +47,7 @@ class BusinessFeatureTest extends TestCase
                         'nombre',
                         'descripcion',
                         'tenant_id',
-                    ]
+                    ],
                 ],
             ]);
     }
@@ -70,7 +70,7 @@ class BusinessFeatureTest extends TestCase
         $createdId = $createResponse->json('detalles.id');
 
         // Obtener el negocio por ID
-        $response = $this->getJson('/api/v1/negocios/' . $createdId);
+        $response = $this->getJson('/api/v1/negocios/'.$createdId);
 
         $response->assertStatus(200)
             ->assertJsonStructure([
@@ -145,7 +145,7 @@ class BusinessFeatureTest extends TestCase
         // Intentar acceder al negocio de Tenant A como Tenant B
         $response = $this->withHeaders([
             'tenant_id' => $tenantB,
-        ])->getJson('/api/v1/negocios/' . 1);
+        ])->getJson('/api/v1/negocios/'. 1);
 
         // El test verifica que el aislamiento RLS funcione correctamente
         // según la política rls_roles_tenant configurada en la base de datos

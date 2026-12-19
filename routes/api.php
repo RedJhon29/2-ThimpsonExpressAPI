@@ -42,4 +42,6 @@ Route::middleware(['throttle:60,1'])
         Route::put('negocios/{negocio}', [NegocioController::class, 'update']);
         Route::delete('negocios/{negocio}', [NegocioController::class, 'destroy']);
     });
-Route::get('/test-route', function() { return 'Hola prueba'; });
+Route::get('/test-route', function () {
+    return 'Hola prueba';
+});
