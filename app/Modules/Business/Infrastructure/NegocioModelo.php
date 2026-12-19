@@ -64,7 +64,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class NegocioModelo extends Model
 {
-    protected $table = 'core.negocios';
+    protected $table = 'business.negocios';
 
     protected $primaryKey = 'id';
 

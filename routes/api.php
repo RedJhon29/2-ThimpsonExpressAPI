@@ -21,13 +21,6 @@ Route::middleware('auth:sanctum')
         // Auth routes (protegidas - requieren token)
         Route::post('auth/logout', [AuthController::class, 'logout']);
         Route::get('auth/me', [AuthController::class, 'me']);
-
-        // Business routes
-        Route::post('negocios', [NegocioController::class, 'store']);
-        Route::get('negocios', [NegocioController::class, 'index']);
-        Route::get('negocios/{negocio}', [NegocioController::class, 'show']);
-        Route::put('negocios/{negocio}', [NegocioController::class, 'update']);
-        Route::delete('negocios/{negocio}', [NegocioController::class, 'destroy']);
     });
 
 /*
@@ -37,8 +30,16 @@ Route::middleware('auth:sanctum')
 */
 
 Route::middleware(['throttle:60,1'])
-    ->prefix('v1')
+    ->prefix('api/v1')
     ->group(function () {
-        // Public endpoints (sin auth - login, registro, etc.)
+        // Public endpoints (sin auth - login, registro, negocios, etc.)
         Route::post('auth/login', [AuthController::class, 'login']);
+
+        // Business routes (accesibles sin token - para uso público/mock)
+        Route::post('negocios', [NegocioController::class, 'store']);
+        Route::get('negocios', [NegocioController::class, 'index']);
+        Route::get('negocios/{negocio}', [NegocioController::class, 'show']);
+        Route::put('negocios/{negocio}', [NegocioController::class, 'update']);
+        Route::delete('negocios/{negocio}', [NegocioController::class, 'destroy']);
     });
+Route::get('/test-route', function() { return 'Hola prueba'; });
