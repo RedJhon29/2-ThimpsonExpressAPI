@@ -41,6 +41,11 @@ Route::middleware(['throttle:60,1'])
         Route::get('negocios/{negocio}', [NegocioController::class, 'show']);
         Route::put('negocios/{negocio}', [NegocioController::class, 'update']);
         Route::delete('negocios/{negocio}', [NegocioController::class, 'destroy']);
+
+        // Orders routes (accesibles sin token - para uso público/mock)
+        Route::post('pedidos', [PedidoController::class, 'store']);
+        Route::get('pedidos', [PedidoController::class, 'listByUser']);
+        Route::get('pedidos/{pedido_id}', [PedidoController::class, 'show']);
     });
 Route::get('/test-route', function () {
     return 'Hola prueba';
